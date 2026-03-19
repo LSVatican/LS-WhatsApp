@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS WhatsApp - America Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Aksen warna khusus Amerika: Oranye/Emas */
+        .dropdown-container { position: relative; margin-bottom: 15px; }
+        .search-input { 
+            width: 100%; padding: 12px; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; 
+            box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: #ffaa00; box-shadow: 0 0 10px #ffaa00; }
+        
+        .options-list { 
+            position: absolute; width: 100%; max-height: 250px; overflow-y: auto; 
+            background: #111; border: 1px solid #ffaa00; display: none; 
+            z-index: 99; border-radius: 0 0 8px 8px;
+        }
+        
+        .option-item { 
+            padding: 12px; cursor: pointer; border-bottom: 1px solid #222; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .option-item:hover { background: #333; color: #ffaa00; }
+        .option-item span { font-weight: bold; color: #ffaa00; }
+
+        textarea { 
+            width: 100%; height: 120px; background: #1a1a1a; color: white; 
+            border: 2px solid #555; border-radius: 8px; box-sizing: border-box; 
+            padding: 10px; margin-top: 10px; resize: none;
+        }
+        input[type="number"] { 
+            width: 100%; padding: 12px; margin: 10px 0; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="text-rgb" style="margin-top: 30px;">TARGET: AMERIKA</h2>
+    
+    <div class="glowing-box" style="width: 90%; max-width: 500px; border-color: #ffaa00; box-shadow: 0 0 15px #ffaa00;">
+        <div class="dropdown-container">
+            <input type="text" id="searchCountry" class="search-input" placeholder="🔍 Cari Negara Amerika..." onfocus="showOptions()" oninput="filterCountries()">
+            <div id="countryList" class="options-list">
+                <div class="option-item" onclick="selectCountry('1', 'USA')">🇺🇸 USA <span>+1</span></div>
+                <div class="option-item" onclick="selectCountry('1', 'Canada')">🇨🇦 Canada <span>+1</span></div>
+                <div class="option-item" onclick="selectCountry('52', 'Mexico')">🇲🇽 Mexico <span>+52</span></div>
+                <div class="option-item" onclick="selectCountry('54', 'Argentina')">🇦🇷 Argentina <span>+54</span></div>
+                <div class="option-item" onclick="selectCountry('55', 'Brazil')">🇧🇷 Brazil <span>+55</span></div>
+                <div class="option-item" onclick="selectCountry('56', 'Chile')">🇨🇱 Chile <span>+56</span></div>
+                <div class="option-item" onclick="selectCountry('57', 'Colombia')">🇨🇴 Colombia <span>+57</span></div>
+                <div class="option-item" onclick="selectCountry('51', 'Peru')">🇵🇪 Peru <span>+51</span></div>
+                <div class="option-item" onclick="selectCountry('58', 'Venezuela')">🇻🇪 Venezuela <span>+58</span></div>
+                <div class="option-item" onclick="selectCountry('593', 'Ecuador')">🇪🇨 Ecuador <span>+593</span></div>
+                <div class="option-item" onclick="selectCountry('502', 'Guatemala')">🇬🇹 Guatemala <span>+502</span></div>
+                <div class="option-item" onclick="selectCountry('53', 'Cuba')">🇨🇺 Cuba <span>+53</span></div>
+                <div class="option-item" onclick="selectCountry('591', 'Bolivia')">🇧🇴 Bolivia <span>+591</span></div>
+                <div class="option-item" onclick="selectCountry('595', 'Paraguay')">🇵🇾 Paraguay <span>+595</span></div>
+                <div class="option-item" onclick="selectCountry('598', 'Uruguay')">🇺🇾 Uruguay <span>+598</span></div>
+                <div class="option-item" onclick="selectCountry('506', 'Costa Rica')">🇨🇷 Costa Rica <span>+506</span></div>
+                <div class="option-item" onclick="selectCountry('507', 'Panama')">🇵🇦 Panama <span>+507</span></div>
+                <div class="option-item" onclick="selectCountry('1809', 'Dominican Rep')">🇩🇴 Dominican Rep <span>+1</span></div>
+                <div class="option-item" onclick="selectCountry('504', 'Honduras')">🇭🇳 Honduras <span>+504</span></div>
+                <div class="option-item" onclick="selectCountry('505', 'Nicaragua')">🇳🇮 Nicaragua <span>+505</span></div>
+                <div class="option-item" onclick="selectCountry('503', 'El Salvador')">🇸🇻 El Salvador <span>+503</span></div>
+                <div class="option-item" onclick="selectCountry('592', 'Guyana')">🇬🇾 Guyana <span>+592</span></div>
+                <div class="option-item" onclick="selectCountry('597', 'Suriname')">🇸🇷 Suriname <span>+597</span></div>
+                <div class="option-item" onclick="selectCountry('1876', 'Jamaica')">🇯🇲 Jamaica <span>+1</span></div>
+                <div class="option-item" onclick="selectCountry('1787', 'Puerto Rico')">🇵🇷 Puerto Rico <span>+1</span></div>
+                <div class="option-item" onclick="selectCountry('1868', 'Trinidad & Tobago')">🇹🇹 Trinidad <span>+1</span></div>
+                <div class="option-item" onclick="selectCountry('501', 'Belize')">🇧🇿 Belize <span>+501</span></div>
+            </div>
+        </div>
+
+        <input type="number" id="phoneNumber" placeholder="Nomor HP (Contoh: 81234xxx)">
+        <textarea id="message" placeholder="Tulis pesan... (Gunakan Enter untuk baris baru)"></textarea>
+        
+        <button class="btn-glow" style="width: 100%; margin-top: 15px; box-shadow: 0 0 10px #ffaa00;" onclick="startRedirect()">KIRIM KE WHATSAPP</button>
+        <button class="btn-glow" style="width: 100%; margin-top: 10px; border-color: #ff3333; box-shadow: 0 0 10px #ff3333;" onclick="location.href='index.html'">KEMBALI</button>
+    </div>
+
+    <div class="watermark text-rgb">LS Vatican</div>
+
+    <script>
+        let selectedCode = "";
+
+        function showOptions() { 
+            document.getElementById('countryList').style.display = 'block'; 
+        }
+        
+        // Klik di luar untuk tutup dropdown
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-container')) {
+                document.getElementById('countryList').style.display = 'none';
+            }
+        });
+
+        function selectCountry(code, name) {
+            selectedCode = code;
+            document.getElementById('searchCountry').value = name + " (+" + code + ")";
+            document.getElementById('countryList').style.display = 'none';
+        }
+
+        function filterCountries() {
+            let input = document.getElementById('searchCountry').value.toUpperCase();
+            let items = document.getElementsByClassName('option-item');
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].innerText.toUpperCase().indexOf(input) > -1) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        function startRedirect() {
+            let num = document.getElementById('phoneNumber').value;
+            let msg = encodeURIComponent(document.getElementById('message').value);
+            
+            if(!selectedCode || !num) {
+                alert("Pilih negara dan isi nomor dulu!");
+                return;
+            }
+            
+            window.location.href = `loading.html?target=${selectedCode}${num}&text=${msg}`;
+        }
+    </script>
+</body>
+</html>

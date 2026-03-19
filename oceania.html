@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS WhatsApp - Oceania Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Aksen warna khusus Oceania: Electric Blue */
+        .dropdown-container { position: relative; margin-bottom: 15px; }
+        .search-input { 
+            width: 100%; padding: 12px; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; 
+            box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: #00d2ff; box-shadow: 0 0 10px #00d2ff; }
+        
+        .options-list { 
+            position: absolute; width: 100%; max-height: 250px; overflow-y: auto; 
+            background: #111; border: 1px solid #00d2ff; display: none; 
+            z-index: 99; border-radius: 0 0 8px 8px;
+        }
+        
+        .option-item { 
+            padding: 12px; cursor: pointer; border-bottom: 1px solid #222; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .option-item:hover { background: #333; color: #00d2ff; }
+        .option-item span { font-weight: bold; color: #00d2ff; }
+
+        textarea { 
+            width: 100%; height: 120px; background: #1a1a1a; color: white; 
+            border: 2px solid #555; border-radius: 8px; box-sizing: border-box; 
+            padding: 10px; margin-top: 10px; resize: none;
+        }
+        input[type="number"] { 
+            width: 100%; padding: 12px; margin: 10px 0; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="text-rgb" style="margin-top: 30px;">TARGET: OCEANIA</h2>
+    
+    <div class="glowing-box" style="width: 90%; max-width: 500px; border-color: #00d2ff; box-shadow: 0 0 15px #00d2ff;">
+        <div class="dropdown-container">
+            <input type="text" id="searchCountry" class="search-input" placeholder="🔍 Cari Negara Oceania..." onfocus="showOptions()" oninput="filterCountries()">
+            <div id="countryList" class="options-list">
+                <div class="option-item" onclick="selectCountry('61', 'Australia')">🇦🇺 Australia <span>+61</span></div>
+                <div class="option-item" onclick="selectCountry('64', 'New Zealand')">🇳🇿 New Zealand <span>+64</span></div>
+                <div class="option-item" onclick="selectCountry('679', 'Fiji')">🇫🇯 Fiji <span>+679</span></div>
+                <div class="option-item" onclick="selectCountry('675', 'Papua New Guinea')">🇵🇬 Papua New Guinea <span>+675</span></div>
+                <div class="option-item" onclick="selectCountry('685', 'Samoa')">🇼🇸 Samoa <span>+685</span></div>
+                <div class="option-item" onclick="selectCountry('677', 'Solomon Islands')">🇸🇧 Solomon Islands <span>+677</span></div>
+                <div class="option-item" onclick="selectCountry('676', 'Tonga')">🇹🇴 Tonga <span>+676</span></div>
+                <div class="option-item" onclick="selectCountry('678', 'Vanuatu')">🇻🇺 Vanuatu <span>+678</span></div>
+                <div class="option-item" onclick="selectCountry('688', 'Tuvalu')">🇹🇻 Tuvalu <span>+688</span></div>
+                <div class="option-item" onclick="selectCountry('686', 'Kiribati')">🇰🇮 Kiribati <span>+686</span></div>
+                <div class="option-item" onclick="selectCountry('691', 'Micronesia')">🇫🇲 Micronesia <span>+691</span></div>
+                <div class="option-item" onclick="selectCountry('692', 'Marshall Islands')">🇲🇭 Marshall Islands <span>+692</span></div>
+                <div class="option-item" onclick="selectCountry('6 Palau', 'Palau')">🇵🇼 Palau <span>+680</span></div>
+                <div class="option-item" onclick="selectCountry('674', 'Nauru')">🇳🇷 Nauru <span>+674</span></div>
+                <div class="option-item" onclick="selectCountry('682', 'Cook Islands')">🇨🇰 Cook Islands <span>+682</span></div>
+                <div class="option-item" onclick="selectCountry('683', 'Niue')">🇳🇺 Niue <span>+683</span></div>
+                <div class="option-item" onclick="selectCountry('681', 'Wallis & Futuna')">🇼🇫 Wallis & Futuna <span>+681</span></div>
+            </div>
+        </div>
+
+        <input type="number" id="phoneNumber" placeholder="Nomor HP (Gunakan kode negara)">
+        <textarea id="message" placeholder="Tulis pesan..."></textarea>
+        
+        <button class="btn-glow" style="width: 100%; margin-top: 15px; box-shadow: 0 0 10px #00d2ff;" onclick="startRedirect()">KIRIM KE WHATSAPP</button>
+        <button class="btn-glow" style="width: 100%; margin-top: 10px; border-color: #ff3333; box-shadow: 0 0 10px #ff3333;" onclick="location.href='index.html'">KEMBALI</button>
+    </div>
+
+    <div class="watermark text-rgb">LS Vatican</div>
+
+    <script>
+        let selectedCode = "";
+
+        function showOptions() { 
+            document.getElementById('countryList').style.display = 'block'; 
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-container')) {
+                document.getElementById('countryList').style.display = 'none';
+            }
+        });
+
+        function selectCountry(code, name) {
+            selectedCode = code;
+            document.getElementById('searchCountry').value = name + " (+" + code + ")";
+            document.getElementById('countryList').style.display = 'none';
+        }
+
+        function filterCountries() {
+            let input = document.getElementById('searchCountry').value.toUpperCase();
+            let items = document.getElementsByClassName('option-item');
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].innerText.toUpperCase().indexOf(input) > -1) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        function startRedirect() {
+            let num = document.getElementById('phoneNumber').value;
+            let msg = encodeURIComponent(document.getElementById('message').value);
+            
+            if(!selectedCode || !num) {
+                alert("Pilih negara dan isi nomor dulu!");
+                return;
+            }
+            
+            window.location.href = `loading.html?target=${selectedCode}${num}&text=${msg}`;
+        }
+    </script>
+</body>
+</html>

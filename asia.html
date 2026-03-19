@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS WhatsApp - Asia Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dropdown-container { position: relative; margin-bottom: 15px; }
+        .search-input { 
+            width: 100%; padding: 12px; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; 
+            box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: var(--primary-glow); box-shadow: 0 0 10px var(--primary-glow); }
+        
+        .options-list { 
+            position: absolute; width: 100%; max-height: 250px; overflow-y: auto; 
+            background: #111; border: 1px solid var(--primary-glow); display: none; 
+            z-index: 99; border-radius: 0 0 8px 8px;
+        }
+        
+        .option-item { 
+            padding: 12px; cursor: pointer; border-bottom: 1px solid #222; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .option-item:hover { background: #333; color: var(--primary-glow); }
+        .option-item span { font-weight: bold; color: #00ffcc; }
+
+        textarea { 
+            width: 100%; height: 120px; background: #1a1a1a; color: white; 
+            border: 2px solid #555; border-radius: 8px; box-sizing: border-box; 
+            padding: 10px; margin-top: 10px; resize: none;
+        }
+        input[type="number"] { 
+            width: 100%; padding: 12px; margin: 10px 0; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="text-rgb" style="margin-top: 30px;">TARGET: ASIA</h2>
+    
+    <div class="glowing-box" style="width: 90%; max-width: 500px;">
+        <div class="dropdown-container">
+            <input type="text" id="searchCountry" class="search-input" placeholder="🔍 Cari Negara Asia..." onfocus="showOptions()" oninput="filterCountries()">
+            <div id="countryList" class="options-list">
+                <div class="option-item" onclick="selectCountry('93', 'Afghanistan')">🇦🇫 Afghanistan <span>+93</span></div>
+                <div class="option-item" onclick="selectCountry('374', 'Armenia')">🇦🇲 Armenia <span>+374</span></div>
+                <div class="option-item" onclick="selectCountry('994', 'Azerbaijan')">🇦🇿 Azerbaijan <span>+994</span></div>
+                <div class="option-item" onclick="selectCountry('973', 'Bahrain')">🇧🇭 Bahrain <span>+973</span></div>
+                <div class="option-item" onclick="selectCountry('880', 'Bangladesh')">🇧🇩 Bangladesh <span>+880</span></div>
+                <div class="option-item" onclick="selectCountry('975', 'Bhutan')">🇧🇹 Bhutan <span>+975</span></div>
+                <div class="option-item" onclick="selectCountry('673', 'Brunei')">🇧🇳 Brunei <span>+673</span></div>
+                <div class="option-item" onclick="selectCountry('855', 'Cambodia')">🇰🇭 Cambodia <span>+855</span></div>
+                <div class="option-item" onclick="selectCountry('86', 'China')">🇨🇳 China <span>+86</span></div>
+                <div class="option-item" onclick="selectCountry('357', 'Cyprus')">🇨🇾 Cyprus <span>+357</span></div>
+                <div class="option-item" onclick="selectCountry('995', 'Georgia')">🇬🇪 Georgia <span>+995</span></div>
+                <div class="option-item" onclick="selectCountry('852', 'Hong Kong')">🇭🇰 Hong Kong <span>+852</span></div>
+                <div class="option-item" onclick="selectCountry('91', 'India')">🇮🇳 India <span>+91</span></div>
+                <div class="option-item" onclick="selectCountry('62', 'Indonesia')">🇮🇩 Indonesia <span>+62</span></div>
+                <div class="option-item" onclick="selectCountry('98', 'Iran')">🇮🇷 Iran <span>+98</span></div>
+                <div class="option-item" onclick="selectCountry('964', 'Iraq')">🇮🇶 Iraq <span>+964</span></div>
+                <div class="option-item" onclick="selectCountry('972', 'Israel')">🇮🇱 Israel <span>+972</span></div>
+                <div class="option-item" onclick="selectCountry('81', 'Japan')">🇯🇵 Japan <span>+81</span></div>
+                <div class="option-item" onclick="selectCountry('962', 'Jordan')">🇯🇴 Jordan <span>+962</span></div>
+                <div class="option-item" onclick="selectCountry('7', 'Kazakhstan')">🇰🇿 Kazakhstan <span>+7</span></div>
+                <div class="option-item" onclick="selectCountry('965', 'Kuwait')">🇰🇼 Kuwait <span>+965</span></div>
+                <div class="option-item" onclick="selectCountry('996', 'Kyrgyzstan')">🇰🇬 Kyrgyzstan <span>+996</span></div>
+                <div class="option-item" onclick="selectCountry('856', 'Laos')">🇱🇦 Laos <span>+856</span></div>
+                <div class="option-item" onclick="selectCountry('961', 'Lebanon')">🇱🇧 Lebanon <span>+961</span></div>
+                <div class="option-item" onclick="selectCountry('853', 'Macau')">🇲🇴 Macau <span>+853</span></div>
+                <div class="option-item" onclick="selectCountry('60', 'Malaysia')">🇲🇾 Malaysia <span>+60</span></div>
+                <div class="option-item" onclick="selectCountry('960', 'Maldives')">🇲🇻 Maldives <span>+960</span></div>
+                <div class="option-item" onclick="selectCountry('976', 'Mongolia')">🇲🇳 Mongolia <span>+976</span></div>
+                <div class="option-item" onclick="selectCountry('95', 'Myanmar')">🇲🇲 Myanmar <span>+95</span></div>
+                <div class="option-item" onclick="selectCountry('977', 'Nepal')">🇳🇵 Nepal <span>+977</span></div>
+                <div class="option-item" onclick="selectCountry('850', 'North Korea')">🇰🇵 North Korea <span>+850</span></div>
+                <div class="option-item" onclick="selectCountry('968', 'Oman')">🇴🇲 Oman <span>+968</span></div>
+                <div class="option-item" onclick="selectCountry('92', 'Pakistan')">🇵🇰 Pakistan <span>+92</span></div>
+                <div class="option-item" onclick="selectCountry('970', 'Palestine')">🇵🇸 Palestine <span>+970</span></div>
+                <div class="option-item" onclick="selectCountry('63', 'Philippines')">🇵🇭 Philippines <span>+63</span></div>
+                <div class="option-item" onclick="selectCountry('974', 'Qatar')">🇶🇦 Qatar <span>+974</span></div>
+                <div class="option-item" onclick="selectCountry('966', 'Saudi Arabia')">🇸🇦 Saudi Arabia <span>+966</span></div>
+                <div class="option-item" onclick="selectCountry('65', 'Singapore')">🇸🇬 Singapore <span>+65</span></div>
+                <div class="option-item" onclick="selectCountry('82', 'South Korea')">🇰🇷 South Korea <span>+82</span></div>
+                <div class="option-item" onclick="selectCountry('94', 'Sri Lanka')">🇱🇰 Sri Lanka <span>+94</span></div>
+                <div class="option-item" onclick="selectCountry('963', 'Syria')">🇸🇾 Syria <span>+963</span></div>
+                <div class="option-item" onclick="selectCountry('886', 'Taiwan')">🇹🇼 Taiwan <span>+886</span></div>
+                <div class="option-item" onclick="selectCountry('992', 'Tajikistan')">🇹🇯 Tajikistan <span>+992</span></div>
+                <div class="option-item" onclick="selectCountry('66', 'Thailand')">🇹🇭 Thailand <span>+66</span></div>
+                <div class="option-item" onclick="selectCountry('670', 'Timor-Leste')">🇹🇱 Timor-Leste <span>+670</span></div>
+                <div class="option-item" onclick="selectCountry('90', 'Turkey')">🇹🇷 Turkey <span>+90</span></div>
+                <div class="option-item" onclick="selectCountry('993', 'Turkmenistan')">🇹🇲 Turkmenistan <span>+993</span></div>
+                <div class="option-item" onclick="selectCountry('971', 'UAE')">🇦🇪 UAE <span>+971</span></div>
+                <div class="option-item" onclick="selectCountry('998', 'Uzbekistan')">🇺🇿 Uzbekistan <span>+998</span></div>
+                <div class="option-item" onclick="selectCountry('84', 'Vietnam')">🇻🇳 Vietnam <span>+84</span></div>
+                <div class="option-item" onclick="selectCountry('967', 'Yemen')">🇾🇪 Yemen <span>+967</span></div>
+            </div>
+        </div>
+
+        <input type="number" id="phoneNumber" placeholder="Nomor HP (Contoh: 8123456xxx)">
+        <textarea id="message" placeholder="Tulis pesan... (Enter untuk baris baru)"></textarea>
+        
+        <button class="btn-glow" style="width: 100%; margin-top: 15px;" onclick="startRedirect()">KIRIM KE WHATSAPP</button>
+        <button class="btn-glow" style="width: 100%; margin-top: 10px; border-color: #ff3333; box-shadow: 0 0 10px #ff3333;" onclick="location.href='index.html'">KEMBALI</button>
+    </div>
+
+    <div class="watermark text-rgb">LS Vatican</div>
+
+    <script>
+        let selectedCode = "";
+
+        function showOptions() { 
+            document.getElementById('countryList').style.display = 'block'; 
+        }
+        
+        // Sembunyikan dropdown saat klik di luar
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-container')) {
+                document.getElementById('countryList').style.display = 'none';
+            }
+        });
+
+        function selectCountry(code, name) {
+            selectedCode = code;
+            document.getElementById('searchCountry').value = name + " (+" + code + ")";
+            document.getElementById('countryList').style.display = 'none';
+        }
+
+        function filterCountries() {
+            let input = document.getElementById('searchCountry').value.toUpperCase();
+            let items = document.getElementsByClassName('option-item');
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].innerText.toUpperCase().indexOf(input) > -1) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        function startRedirect() {
+            let num = document.getElementById('phoneNumber').value;
+            let msg = encodeURIComponent(document.getElementById('message').value);
+            
+            if(!selectedCode) {
+                alert("Pilih negara dulu, Bos!");
+                return;
+            }
+            if(!num) {
+                alert("Nomornya mana?");
+                return;
+            }
+            
+            // Redirect ke halaman loading dengan data
+            window.location.href = `loading.html?target=${selectedCode}${num}&text=${msg}`;
+        }
+    </script>
+</body>
+</html>

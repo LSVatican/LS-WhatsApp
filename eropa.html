@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS WhatsApp - Europe Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dropdown-container { position: relative; margin-bottom: 15px; }
+        .search-input { 
+            width: 100%; padding: 12px; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; 
+            box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: #ff00ff; box-shadow: 0 0 10px #ff00ff; }
+        
+        .options-list { 
+            position: absolute; width: 100%; max-height: 250px; overflow-y: auto; 
+            background: #111; border: 1px solid #ff00ff; display: none; 
+            z-index: 99; border-radius: 0 0 8px 8px;
+        }
+        
+        .option-item { 
+            padding: 12px; cursor: pointer; border-bottom: 1px solid #222; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .option-item:hover { background: #333; color: #ff00ff; }
+        .option-item span { font-weight: bold; color: #ff00ff; }
+
+        textarea { 
+            width: 100%; height: 120px; background: #1a1a1a; color: white; 
+            border: 2px solid #555; border-radius: 8px; box-sizing: border-box; 
+            padding: 10px; margin-top: 10px; resize: none;
+        }
+        input[type="number"] { 
+            width: 100%; padding: 12px; margin: 10px 0; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="text-rgb" style="margin-top: 30px;">TARGET: EROPA</h2>
+    
+    <div class="glowing-box" style="width: 90%; max-width: 500px; border-color: #ff00ff; box-shadow: 0 0 15px #ff00ff;">
+        <div class="dropdown-container">
+            <input type="text" id="searchCountry" class="search-input" placeholder="🔍 Cari Negara Eropa..." onfocus="showOptions()" oninput="filterCountries()">
+            <div id="countryList" class="options-list">
+                <div class="option-item" onclick="selectCountry('355', 'Albania')">🇦🇱 Albania <span>+355</span></div>
+                <div class="option-item" onclick="selectCountry('376', 'Andorra')">🇦🇩 Andorra <span>+376</span></div>
+                <div class="option-item" onclick="selectCountry('43', 'Austria')">🇦🇹 Austria <span>+43</span></div>
+                <div class="option-item" onclick="selectCountry('375', 'Belarus')">🇧🇾 Belarus <span>+375</span></div>
+                <div class="option-item" onclick="selectCountry('32', 'Belgium')">🇧🇪 Belgium <span>+32</span></div>
+                <div class="option-item" onclick="selectCountry('387', 'Bosnia and Herzegovina')">🇧🇦 Bosnia <span>+387</span></div>
+                <div class="option-item" onclick="selectCountry('359', 'Bulgaria')">🇧🇬 Bulgaria <span>+359</span></div>
+                <div class="option-item" onclick="selectCountry('385', 'Croatia')">🇭🇷 Croatia <span>+385</span></div>
+                <div class="option-item" onclick="selectCountry('420', 'Czech Republic')">🇨🇿 Czech Rep <span>+420</span></div>
+                <div class="option-item" onclick="selectCountry('45', 'Denmark')">🇩🇰 Denmark <span>+45</span></div>
+                <div class="option-item" onclick="selectCountry('372', 'Estonia')">🇪🇪 Estonia <span>+372</span></div>
+                <div class="option-item" onclick="selectCountry('358', 'Finland')">🇫🇮 Finland <span>+358</span></div>
+                <div class="option-item" onclick="selectCountry('33', 'France')">🇫🇷 France <span>+33</span></div>
+                <div class="option-item" onclick="selectCountry('49', 'Germany')">🇩🇪 Germany <span>+49</span></div>
+                <div class="option-item" onclick="selectCountry('30', 'Greece')">🇬🇷 Greece <span>+30</span></div>
+                <div class="option-item" onclick="selectCountry('36', 'Hungary')">🇭🇺 Hungary <span>+36</span></div>
+                <div class="option-item" onclick="selectCountry('354', 'Iceland')">🇮🇸 Iceland <span>+354</span></div>
+                <div class="option-item" onclick="selectCountry('353', 'Ireland')">🇮🇪 Ireland <span>+353</span></div>
+                <div class="option-item" onclick="selectCountry('39', 'Italy')">🇮🇹 Italy <span>+39</span></div>
+                <div class="option-item" onclick="selectCountry('383', 'Kosovo')">🇽🇰 Kosovo <span>+383</span></div>
+                <div class="option-item" onclick="selectCountry('371', 'Latvia')">🇱🇻 Latvia <span>+371</span></div>
+                <div class="option-item" onclick="selectCountry('423', 'Liechtenstein')">🇱🇮 Liechtenstein <span>+423</span></div>
+                <div class="option-item" onclick="selectCountry('370', 'Lithuania')">🇱🇹 Lithuania <span>+370</span></div>
+                <div class="option-item" onclick="selectCountry('352', 'Luxembourg')">🇱🇺 Luxembourg <span>+352</span></div>
+                <div class="option-item" onclick="selectCountry('356', 'Malta')">🇲🇹 Malta <span>+356</span></div>
+                <div class="option-item" onclick="selectCountry('373', 'Moldova')">🇲🇩 Moldova <span>+373</span></div>
+                <div class="option-item" onclick="selectCountry('377', 'Monaco')">🇲🇨 Monaco <span>+377</span></div>
+                <div class="option-item" onclick="selectCountry('382', 'Montenegro')">🇲🇪 Montenegro <span>+382</span></div>
+                <div class="option-item" onclick="selectCountry('31', 'Netherlands')">🇳🇱 Netherlands <span>+31</span></div>
+                <div class="option-item" onclick="selectCountry('389', 'North Macedonia')">🇲🇰 Macedonia <span>+389</span></div>
+                <div class="option-item" onclick="selectCountry('47', 'Norway')">🇳🇴 Norway <span>+47</span></div>
+                <div class="option-item" onclick="selectCountry('48', 'Poland')">🇵🇱 Poland <span>+48</span></div>
+                <div class="option-item" onclick="selectCountry('351', 'Portugal')">🇵🇹 Portugal <span>+351</span></div>
+                <div class="option-item" onclick="selectCountry('40', 'Romania')">🇷🇴 Romania <span>+40</span></div>
+                <div class="option-item" onclick="selectCountry('7', 'Russia')">🇷🇺 Russia <span>+7</span></div>
+                <div class="option-item" onclick="selectCountry('378', 'San Marino')">🇸🇲 San Marino <span>+378</span></div>
+                <div class="option-item" onclick="selectCountry('381', 'Serbia')">🇷🇸 Serbia <span>+381</span></div>
+                <div class="option-item" onclick="selectCountry('421', 'Slovakia')">🇸🇰 Slovakia <span>+421</span></div>
+                <div class="option-item" onclick="selectCountry('386', 'Slovenia')">🇸🇮 Slovenia <span>+386</span></div>
+                <div class="option-item" onclick="selectCountry('34', 'Spain')">🇪🇸 Spain <span>+34</span></div>
+                <div class="option-item" onclick="selectCountry('46', 'Sweden')">🇸🇪 Sweden <span>+46</span></div>
+                <div class="option-item" onclick="selectCountry('41', 'Switzerland')">🇨🇭 Switzerland <span>+41</span></div>
+                <div class="option-item" onclick="selectCountry('380', 'Ukraine')">🇺🇦 Ukraine <span>+380</span></div>
+                <div class="option-item" onclick="selectCountry('44', 'United Kingdom')">🇬🇧 UK <span>+44</span></div>
+                <div class="option-item" onclick="selectCountry('379', 'Vatican City')">🇻🇦 Vatican City <span>+379</span></div>
+            </div>
+        </div>
+
+        <input type="number" id="phoneNumber" placeholder="Nomor HP (Contoh: 7123456xxx)">
+        <textarea id="message" placeholder="Tulis pesan... (Enter untuk baris baru)"></textarea>
+        
+        <button class="btn-glow" style="width: 100%; margin-top: 15px; box-shadow: 0 0 10px #ff00ff;" onclick="startRedirect()">KIRIM KE WHATSAPP</button>
+        <button class="btn-glow" style="width: 100%; margin-top: 10px; border-color: #ff3333; box-shadow: 0 0 10px #ff3333;" onclick="location.href='index.html'">KEMBALI</button>
+    </div>
+
+    <div class="watermark text-rgb">LS Vatican</div>
+
+    <script>
+        let selectedCode = "";
+
+        function showOptions() { 
+            document.getElementById('countryList').style.display = 'block'; 
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-container')) {
+                document.getElementById('countryList').style.display = 'none';
+            }
+        });
+
+        function selectCountry(code, name) {
+            selectedCode = code;
+            document.getElementById('searchCountry').value = name + " (+" + code + ")";
+            document.getElementById('countryList').style.display = 'none';
+        }
+
+        function filterCountries() {
+            let input = document.getElementById('searchCountry').value.toUpperCase();
+            let items = document.getElementsByClassName('option-item');
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].innerText.toUpperCase().indexOf(input) > -1) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        function startRedirect() {
+            let num = document.getElementById('phoneNumber').value;
+            let msg = encodeURIComponent(document.getElementById('message').value);
+            
+            if(!selectedCode || !num) {
+                alert("Data belum lengkap, Bos!");
+                return;
+            }
+            
+            window.location.href = `loading.html?target=${selectedCode}${num}&text=${msg}`;
+        }
+    </script>
+</body>
+</html>

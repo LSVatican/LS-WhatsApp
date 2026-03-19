@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS WhatsApp - Africa Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Aksen warna khusus Afrika: Neon Green/Lime */
+        .dropdown-container { position: relative; margin-bottom: 15px; }
+        .search-input { 
+            width: 100%; padding: 12px; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; 
+            box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: #39ff14; box-shadow: 0 0 10px #39ff14; }
+        
+        .options-list { 
+            position: absolute; width: 100%; max-height: 250px; overflow-y: auto; 
+            background: #111; border: 1px solid #39ff14; display: none; 
+            z-index: 99; border-radius: 0 0 8px 8px;
+        }
+        
+        .option-item { 
+            padding: 12px; cursor: pointer; border-bottom: 1px solid #222; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .option-item:hover { background: #333; color: #39ff14; }
+        .option-item span { font-weight: bold; color: #39ff14; }
+
+        textarea { 
+            width: 100%; height: 120px; background: #1a1a1a; color: white; 
+            border: 2px solid #555; border-radius: 8px; box-sizing: border-box; 
+            padding: 10px; margin-top: 10px; resize: none;
+        }
+        input[type="number"] { 
+            width: 100%; padding: 12px; margin: 10px 0; background: #1a1a1a; 
+            border: 2px solid #555; color: white; border-radius: 8px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="text-rgb" style="margin-top: 30px;">TARGET: AFRIKA</h2>
+    
+    <div class="glowing-box" style="width: 90%; max-width: 500px; border-color: #39ff14; box-shadow: 0 0 15px #39ff14;">
+        <div class="dropdown-container">
+            <input type="text" id="searchCountry" class="search-input" placeholder="🔍 Cari Negara Afrika..." onfocus="showOptions()" oninput="filterCountries()">
+            <div id="countryList" class="options-list">
+                <div class="option-item" onclick="selectCountry('213', 'Algeria')">🇩🇿 Algeria <span>+213</span></div>
+                <div class="option-item" onclick="selectCountry('244', 'Angola')">🇦🇴 Angola <span>+244</span></div>
+                <div class="option-item" onclick="selectCountry('229', 'Benin')">🇧🇯 Benin <span>+229</span></div>
+                <div class="option-item" onclick="selectCountry('267', 'Botswana')">🇧🇼 Botswana <span>+267</span></div>
+                <div class="option-item" onclick="selectCountry('237', 'Cameroon')">🇨🇲 Cameroon <span>+237</span></div>
+                <div class="option-item" onclick="selectCountry('236', 'CAR')">🇨🇫 Central African Rep <span>+236</span></div>
+                <div class="option-item" onclick="selectCountry('235', 'Chad')">🇹🇩 Chad <span>+235</span></div>
+                <div class="option-item" onclick="selectCountry('242', 'Congo')">🇨🇬 Congo <span>+242</span></div>
+                <div class="option-item" onclick="selectCountry('243', 'DR Congo')">🇨🇩 DR Congo <span>+243</span></div>
+                <div class="option-item" onclick="selectCountry('20', 'Egypt')">🇪🇬 Egypt <span>+20</span></div>
+                <div class="option-item" onclick="selectCountry('251', 'Ethiopia')">🇪🇹 Ethiopia <span>+251</span></div>
+                <div class="option-item" onclick="selectCountry('241', 'Gabon')">🇬🇦 Gabon <span>+241</span></div>
+                <div class="option-item" onclick="selectCountry('233', 'Ghana')">🇬🇭 Ghana <span>+233</span></div>
+                <div class="option-item" onclick="selectCountry('224', 'Guinea')">🇬🇳 Guinea <span>+224</span></div>
+                <div class="option-item" onclick="selectCountry('225', 'Ivory Coast')">🇨🇮 Ivory Coast <span>+225</span></div>
+                <div class="option-item" onclick="selectCountry('254', 'Kenya')">🇰🇪 Kenya <span>+254</span></div>
+                <div class="option-item" onclick="selectCountry('218', 'Libya')">🇱🇾 Libya <span>+218</span></div>
+                <div class="option-item" onclick="selectCountry('261', 'Madagascar')">🇲🇬 Madagascar <span>+261</span></div>
+                <div class="option-item" onclick="selectCountry('223', 'Mali')">🇲🇱 Mali <span>+223</span></div>
+                <div class="option-item" onclick="selectCountry('212', 'Morocco')">🇲🇦 Morocco <span>+212</span></div>
+                <div class="option-item" onclick="selectCountry('258', 'Mozambique')">🇲🇿 Mozambique <span>+258</span></div>
+                <div class="option-item" onclick="selectCountry('264', 'Namibia')">🇳🇦 Namibia <span>+264</span></div>
+                <div class="option-item" onclick="selectCountry('234', 'Nigeria')">🇳🇬 Nigeria <span>+234</span></div>
+                <div class="option-item" onclick="selectCountry('250', 'Rwanda')">🇷🇼 Rwanda <span>+250</span></div>
+                <div class="option-item" onclick="selectCountry('221', 'Senegal')">🇸🇳 Senegal <span>+221</span></div>
+                <div class="option-item" onclick="selectCountry('252', 'Somalia')">🇸🇴 Somalia <span>+252</span></div>
+                <div class="option-item" onclick="selectCountry('27', 'South Africa')">🇿🇦 South Africa <span>+27</span></div>
+                <div class="option-item" onclick="selectCountry('249', 'Sudan')">🇸🇩 Sudan <span>+249</span></div>
+                <div class="option-item" onclick="selectCountry('255', 'Tanzania')">🇹🇿 Tanzania <span>+255</span></div>
+                <div class="option-item" onclick="selectCountry('216', 'Tunisia')">🇹🇳 Tunisia <span>+216</span></div>
+                <div class="option-item" onclick="selectCountry('256', 'Uganda')">🇺🇬 Uganda <span>+256</span></div>
+                <div class="option-item" onclick="selectCountry('260', 'Zambia')">🇿🇲 Zambia <span>+260</span></div>
+                <div class="option-item" onclick="selectCountry('263', 'Zimbabwe')">🇿🇼 Zimbabwe <span>+263</span></div>
+            </div>
+        </div>
+
+        <input type="number" id="phoneNumber" placeholder="Nomor HP (Tanpa angka 0)">
+        <textarea id="message" placeholder="Tulis pesan..."></textarea>
+        
+        <button class="btn-glow" style="width: 100%; margin-top: 15px; box-shadow: 0 0 10px #39ff14;" onclick="startRedirect()">KIRIM KE WHATSAPP</button>
+        <button class="btn-glow" style="width: 100%; margin-top: 10px; border-color: #ff3333; box-shadow: 0 0 10px #ff3333;" onclick="location.href='index.html'">KEMBALI</button>
+    </div>
+
+    <div class="watermark text-rgb">LS Vatican</div>
+
+    <script>
+        let selectedCode = "";
+
+        function showOptions() { 
+            document.getElementById('countryList').style.display = 'block'; 
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-container')) {
+                document.getElementById('countryList').style.display = 'none';
+            }
+        });
+
+        function selectCountry(code, name) {
+            selectedCode = code;
+            document.getElementById('searchCountry').value = name + " (+" + code + ")";
+            document.getElementById('countryList').style.display = 'none';
+        }
+
+        function filterCountries() {
+            let input = document.getElementById('searchCountry').value.toUpperCase();
+            let items = document.getElementsByClassName('option-item');
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].innerText.toUpperCase().indexOf(input) > -1) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        function startRedirect() {
+            let num = document.getElementById('phoneNumber').value;
+            let msg = encodeURIComponent(document.getElementById('message').value);
+            
+            if(!selectedCode || !num) {
+                alert("Pilih negara dan isi nomor dulu!");
+                return;
+            }
+            
+            window.location.href = `loading.html?target=${selectedCode}${num}&text=${msg}`;
+        }
+    </script>
+</body>
+</html>
